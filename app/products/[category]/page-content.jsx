@@ -96,17 +96,21 @@ export default function ProductCategoryContent({ category }) {
           <p className="font-bold text-[#004B8D]">{data.products.length} products available</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <Link key={product.code} href={`/products/${data.id}/${product.code}`} className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-[#00B8D9]/50">
-              <div className="aspect-[3/1.8] relative bg-white">
-                <img src={getProductImage(data.id, product.code)} alt={product.name} className="absolute inset-0 h-full w-full object-contain px-2 py-1" />
+            <Link key={product.code} href={`/products/${data.id}/${product.code}`} className="group flex h-full flex-col overflow-hidden border border-slate-300 bg-white transition-all duration-300 hover:border-[#00B8D9]/50">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <img src={getProductImage(data.id, product.code)} alt={product.name} className="absolute inset-0 h-full w-full object-fill" />
               </div>
-              <div className="flex items-center justify-center bg-white py-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#06294A] via-[#004B8D] to-[#06294A] px-5 py-2 text-xs font-bold text-white shadow-md">
-                  View Details 
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+              <div className="flex flex-1 flex-col p-6 pt-4">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4B8B2B]">SKU {product.code}</span>
+                <h3 className="mt-1 text-xl font-extrabold leading-tight text-[#071F3D] transition-colors group-hover:text-[#004B8D]">{product.name}</h3>
+                <div className="mt-auto pt-4">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#06294A] px-5 py-2.5 text-xs font-bold text-white transition-all duration-300 group-hover:bg-[#004B8D]">
+                    View Details
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
               </div>
             </Link>
           ))}

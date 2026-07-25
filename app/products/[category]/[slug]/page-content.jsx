@@ -193,16 +193,19 @@ export default function ProductDetailContent({ slug }) {
           <h2 className="mt-5 text-4xl font-extrabold leading-tight text-[#071F3D] md:text-6xl">Other Products in This Range</h2>
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {related.map((item) => (
-              <Link key={item.code} href={`/products/${item.category.id}/${item.code}`} className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-300 hover:border-[#00B8D9]/50">
-                <div className="h-1 w-full bg-gradient-to-r from-[#004B8D] via-[#00B8D9] to-[#004B8D]" />
-                <div className="aspect-[4/3] relative bg-[#C5E4F9]">
-                  <img src={getProductImage(item.category.id, item.code)} alt={item.name} className="absolute inset-0 h-full w-full object-contain px-2 py-1" />
+              <Link key={item.code} href={`/products/${item.category.id}/${item.code}`} className="group flex h-full flex-col overflow-hidden border border-slate-300 bg-white transition-all duration-300 hover:border-[#00B8D9]/50">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#C5E4F9]">
+                  <img src={getProductImage(item.category.id, item.code)} alt={item.name} className="absolute inset-0 h-full w-full object-contain" />
                 </div>
-                <div className="flex items-center justify-center bg-gradient-to-r from-[#06294A] via-[#004B8D] to-[#06294A] px-4 py-3">
-                  <span className="inline-flex items-center gap-2 text-sm font-bold text-white tracking-wide">
-                    View Details
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
+                <div className="flex flex-1 flex-col p-6 pt-4">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4B8B2B]">SKU {item.code}</span>
+                  <h3 className="mt-1 text-xl font-extrabold leading-tight text-[#071F3D] transition-colors group-hover:text-[#004B8D]">{item.name}</h3>
+                  <div className="mt-auto pt-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#06294A] px-5 py-2.5 text-xs font-bold text-white transition-all duration-300 group-hover:bg-[#004B8D]">
+                      View Details
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}
