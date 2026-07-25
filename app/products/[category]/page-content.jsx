@@ -93,7 +93,6 @@ export default function ProductCategoryContent({ category }) {
               Explore <span className="text-[#004B8D]">{data.shortTitle}</span>
             </h2>
           </div>
-          <p className="font-bold text-[#004B8D]">{data.products.length} products available</p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
