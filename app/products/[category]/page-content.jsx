@@ -89,7 +89,7 @@ export default function ProductCategoryContent({ category }) {
         <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-extrabold uppercase tracking-widest text-[#4B8B2B]">Products</p>
-            <h2 className="mt-5 text-4xl font-extrabold leading-tight text-[#071F3D] md:text-6xl">
+            <h2 className="mt-5 text-4xl  font-extrabold leading-tight text-[#071F3D] md:text-6xl">
               Explore <span className="text-[#004B8D]">{data.shortTitle}</span>
             </h2>
           </div>
@@ -98,7 +98,7 @@ export default function ProductCategoryContent({ category }) {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <Link key={product.code} href={`/products/${data.id}/${product.code}`} className="group flex h-full flex-col overflow-hidden border border-slate-300 bg-white transition-all duration-300 hover:border-[#00B8D9]/50">
-              <div className="relative aspect-[16/9] overflow-hidden">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#C5E4F9]">
                 <img src={getProductImage(data.id, product.code)} alt={product.name} className="absolute inset-0 h-full w-full object-fill" />
               </div>
               <div className="flex flex-1 flex-col p-6 pt-4">

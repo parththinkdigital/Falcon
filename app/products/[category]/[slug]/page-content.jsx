@@ -194,8 +194,8 @@ export default function ProductDetailContent({ slug }) {
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {related.map((item) => (
               <Link key={item.code} href={`/products/${item.category.id}/${item.code}`} className="group flex h-full flex-col overflow-hidden border border-slate-300 bg-white transition-all duration-300 hover:border-[#00B8D9]/50">
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#C5E4F9]">
-                  <img src={getProductImage(item.category.id, item.code)} alt={item.name} className="absolute inset-0 h-full w-full object-contain" />
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <img src={getProductImage(item.category.id, item.code)} alt={item.name} className="absolute inset-0 h-full w-full object-fill" />
                 </div>
                 <div className="flex flex-1 flex-col p-6 pt-4">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4B8B2B]">SKU {item.code}</span>
