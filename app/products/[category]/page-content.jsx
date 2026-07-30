@@ -22,11 +22,17 @@ const categoryFolderMap = {
   'plate-protection-gums': 'PLATE-PROTECTION-GUMS',
 }
 
+const productImageFiles = {
+  'sheetfed-fountain-solutions': ['201', '202', '203', '211', '220', '221', '222', '223', '224', '234', '235', '239'],
+  'offset-plate-cleaners': ['401', '402', '403', '404', '405'],
+  'roller-blanket-washes': ['501', '502', '503', '504', '508', '514', '516'],
+}
+
 const productPlaceholder = '/product-placholders.png'
 
 function getProductImage(categoryId, productCode) {
   const folder = categoryFolderMap[categoryId]
-  if (folder) {
+  if (folder && productImageFiles[categoryId]?.includes(productCode)) {
     return `/products/${folder}/${productCode}.png`
   }
   return productPlaceholder
